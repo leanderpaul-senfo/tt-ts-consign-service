@@ -1,4 +1,4 @@
-package consign.domain;
+package consign.entity;
 
 public class InsertConsignRecordResult {
     private boolean status;

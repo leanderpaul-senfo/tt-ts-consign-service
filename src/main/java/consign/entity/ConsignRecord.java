@@ -1,11 +1,14 @@
-package consign.domain;
+package consign.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-import java.util.Date;
 import java.util.UUID;
 
-public class ConsignRequest {
+@Document(collection = "consign_record")
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class ConsignRecord {
     @Id
     private UUID id;
     private UUID accountId;
@@ -16,9 +19,9 @@ public class ConsignRequest {
     private String consignee;
     private String phone;
     private double weight;
-    private boolean isWithin;
+    private double price;
 
-    public ConsignRequest(){
+    public ConsignRecord(){
 
     }
 
@@ -94,11 +97,11 @@ public class ConsignRequest {
         this.weight = weight;
     }
 
-    public boolean isWithin() {
-        return isWithin;
+    public double getPrice() {
+        return price;
     }
 
-    public void setWithin(boolean within) {
-        isWithin = within;
+    public void setPrice(double price) {
+        this.price = price;
     }
 }
